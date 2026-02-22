@@ -1,0 +1,158 @@
+package mini_project;
+import java.util.Scanner;
+import java.util.HashMap;
+
+class ATM{
+	private double depositeAmount;
+	private double withdrawAmount;
+	private double balanceAmount;
+	
+	public ATM(double depositAmount, double withdrawAmount, double balanceAmount) {
+		super();
+		this.depositeAmount=depositAmount;
+		this.withdrawAmount=withdrawAmount;
+		this.balanceAmount=balanceAmount;
+	}
+	public ATM() {
+		super();
+	}
+	public double getDepositeAmount() {
+		return depositeAmount;
+	}
+	public void setDepositeAmount(double depositeAmount) {
+		this.depositeAmount=depositeAmount;
+	}
+	public double getWithdrawAmount() {
+		return withdrawAmount;
+	}
+	public void setWithdrawAmount(double withdrawAmount) {
+		this.withdrawAmount=withdrawAmount;
+	}
+	public double getBalanceAmount() {
+		return balanceAmount;
+	}
+	public void setBalanceAmount(double balanceAmount) {
+		this.balanceAmount=balanceAmount;
+	}
+}
+
+interface AtmOperationInteref{
+	void deposit (double depositAmount) throws Exception;
+	void withdraw(double withdrawAmount) throws Exception;
+	void viewBalance() throws Exception;
+	void viewMiniStatement() throws Exception;
+	void exit() throws Exception;
+}
+class AtmOperationInterefImpl implements AtmOperationInteref{
+	ATM atm = new ATM();
+	HashMap<Double,String> hm = new HashMap<Double,String>();
+	public void deposit(double depositAmount) throws Exception{
+		if(depositAmount % 100 == 0) {
+			Thread.sleep(3000);
+			hm.put(depositAmount,":Deposited");
+			System.out.println("Rs." + depositAmount + "/- has been deposited successfully!!");
+			Thread.sleep(2000);
+			atm.setBalanceAmount(atm.getBalanceAmount() + depositAmount);
+			viewBalance();
+		}
+		else {
+			System.out.println("Please enter amount in multiple of 100's");
+		}
+	}
+	public void withdraw (double withdrawAmount) throws Exception{
+		if(withdrawAmount % 100 == 0) {
+			if(withdrawAmount <= atm.getBalanceAmount()) {
+				Thread.sleep(3000);
+				hm.put(withdrawAmount, ":withdraw");
+				System.out.println("Collect the cash Rs. " + withdrawAmount + "/-");
+				atm.setBalanceAmount(atm.getBalanceAmount() - withdrawAmount());
+				viewBalance();
+			}
+			else {
+				System.out.println("Insufficient Balance");
+			}
+		}
+		else {
+			System.out.println("Please enter amount in multiples of 100's");
+		}
+	}
+	public void viewBalance() {
+		System.out.println("Available Balance = " + atm.getBalanceAmount());
+	}
+	public void viewMiniStatement(){
+		hm.forEach((i,j)-> System.out.println(i + " " + j));
+	}
+	public void exit() throws Exception {
+		Thread.sleep(3000);
+		System.out.println("Collect your ATM");
+		System.out.println("Thanks for using SBI ATM");
+		System.exit(0);
+	}
+}
+
+
+public class mini_project {
+	public static void main(String[] args) throws Exception {
+		int accountNumber = 12345;
+		int password = 123;
+		
+		AtmOperationInteref a = new AtmOperationInterefImpl();
+		Scanner scan = new Scanner(System.in);
+		System.out.println("welcome to SBI ATM");
+		
+		//Accepting account details
+		System.out.println("Enter Account Number: ");
+		int an = scan.nextInt();
+		System.out.println("Enter Password: ");
+		int pwd = scan.nextInt();
+		
+		//validating Account details
+		if(an == accountNumber && pwd == password) {
+			while(true) {
+				System.out.println();
+				Thread.sleep(3000);
+				System.out.println("1. Deposit\n 2. Withdraw\n 3. Balance\n 4. Mini Statement\n 5. Exit");
+				System.out.println("Enter your choice: ");
+				int choice=scan.nextInt();
+				if(choice == 1) {
+					System.out.println("Enter amount to be deposited: ");
+					int depositAmount = scan.nextInt();
+					if (depositAmount > 0) {
+						a.deposit(depositAmount);
+					}
+					else {
+						System.out.println("Invalid Amount");
+					}
+				}
+				else if(choice == 2) {
+					System.out.println("Enter amount to be withdrawn: ");
+					int withdrawAmount = scan.nextInt();
+					if(withdrawAmount > 0) {
+						a.withdraw(withdrawAmount);
+					}
+					else {
+						System.out.println("Invalid Amount");
+					}
+				}
+				else if (choice == 3) {
+					a.viewBalance();
+				}
+				else if(choice == 4) {
+					a.viewMiniStatement();
+				}
+				else if(choice == 5) {
+					a.exit();
+				}
+				else {
+					System.out.println("Inavlid Choice");
+					System.exit(0);
+				}
+			}
+		}
+		else {
+			System.out.println("Invalid Account Number or password");
+		}	
+
+	}
+
+}
